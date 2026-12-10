@@ -5,7 +5,7 @@ import JobCard from './JobCard'
 
 const JobListing = () => {
 
-    const { isSearched, searchFilter, setSearchFilter, jobs } = useContext(AppContext)
+    const { isSearched, searchFilter, setSearchFilter, jobs, jobsLoading } = useContext(AppContext)
 
     const [showFilter, setShowFilter] = useState(false)
     const [currentPage, setCurrentPage] = useState(1)
@@ -122,11 +122,32 @@ const JobListing = () => {
             <section className='w-full lg:w-3/4 text-gray-800 max-lg:px-4'>
                 <h3 className='font-medium text-3xl py-2' id='job-list'>Latest jobs</h3>
                 <p className='mb-8'>Get your desired job from top companies</p>
-                <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4'>
-                    {filteredJobs.slice((currentPage - 1) * 6, currentPage * 6).map((job, index) => (
-                        <JobCard key={index} job={job} />
-                    ))}
+                <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4' aria-busy={jobsLoading}>
+                    {jobsLoading
+                        ? Array.from({ length: 6 }).map((_, index) => (
+                            <div key={index} className='border p-6 shadow rounded animate-pulse'>
+                                <div className='h-8 w-8 bg-gray-200 rounded' />
+                                <div className='h-5 w-3/4 bg-gray-200 rounded mt-4' />
+                                <div className='flex gap-3 mt-3'>
+                                    <div className='h-6 w-20 bg-gray-200 rounded' />
+                                    <div className='h-6 w-24 bg-gray-200 rounded' />
+                                </div>
+                                <div className='h-3 w-full bg-gray-200 rounded mt-5' />
+                                <div className='h-3 w-5/6 bg-gray-200 rounded mt-2' />
+                                <div className='flex gap-4 mt-5'>
+                                    <div className='h-9 w-24 bg-gray-200 rounded' />
+                                    <div className='h-9 w-24 bg-gray-200 rounded' />
+                                </div>
+                            </div>
+                        ))
+                        : filteredJobs.slice((currentPage - 1) * 6, currentPage * 6).map((job, index) => (
+                            <JobCard key={index} job={job} />
+                        ))}
                 </div>
+
+                {!jobsLoading && filteredJobs.length === 0 && (
+                    <p className='text-gray-500 text-center py-10'>No jobs match your filters. Try clearing a filter.</p>
+                )}
 
 
                 {/* Pagination */}

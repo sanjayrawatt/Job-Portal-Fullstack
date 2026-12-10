@@ -20,6 +20,7 @@ export const AppContextProvider = (props) => {
     const [isSearched, setIsSearched] = useState(false)
 
     const [jobs, setJobs] = useState([])
+    const [jobsLoading, setJobsLoading] = useState(true)
 
     const [showRecruiterLogin, setShowRecruiterLogin] = useState(false)
 
@@ -43,6 +44,8 @@ export const AppContextProvider = (props) => {
 
         } catch (error) {
             toast.error(error.message)
+        } finally {
+            setJobsLoading(false)
         }
     }
 
@@ -133,7 +136,7 @@ export const AppContextProvider = (props) => {
     const value = {
         setSearchFilter, searchFilter,
         isSearched, setIsSearched,
-        jobs, setJobs,
+        jobs, setJobs, jobsLoading,
         showRecruiterLogin, setShowRecruiterLogin,
         companyToken, setCompanyToken,
         companyData, setCompanyData,
