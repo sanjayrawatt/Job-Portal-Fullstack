@@ -58,7 +58,10 @@ export const AppContextProvider = (props) => {
             if (data.success) {
                 setCompanyData(data.company)
             } else {
-                toast.error(data.message)
+                localStorage.removeItem('companyToken')
+                setCompanyToken(null)
+                setCompanyData(null)
+                toast.info('Recruiter session expired. Please log in again.')
             }
 
         } catch (error) {
